@@ -1,0 +1,83 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+*.egg
+*.manifest
+*.spec
+
+# Environnements virtuels
+venv/
+env/
+ENV/
+web_ml_env/
+*.env               # ← protège tes variables secrètes
+!.env.example       # si tu veux garder un modèle
+
+# Django / Médias et statics collectés
+*.log
+*.pot
+*.sqlite3           # base locale SQLite
+media/
+staticfiles/        # collectstatic en prod
+static/admin/       # souvent ignoré car recréé
+static/rest_framework/
+
+# Migrations (optionnel – à ignorer si tu régénères souvent)
+#migrations/*
+#!migrations/__init__.py
+
+# Tests et coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.pytest_cache/
+.pytest_cache/
+
+# IDE / Éditeurs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Windows
+ehthumbs.db
+Thumbs.db
+
+# Déploiement / Divers
+*.bak
+*.backup
+*.tmp
+*.temp
+
+# Render / build artefacts
+.render/
+build.sh.bak
+
+# Tailwind (si tu passes à la version compilée plus tard)
+tailwindcss/
+node_modules/
+package-lock.json
+yarn.lock
+postcss.config.js
+tailwind.config.js
+
+# Fichiers perso / temporaires
+notes.txt
+todo.md

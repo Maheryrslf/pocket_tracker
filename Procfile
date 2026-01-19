@@ -1,0 +1,1 @@
+web: gunicorn pocket_tracker.wsgi:application --workers 2

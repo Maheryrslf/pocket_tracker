@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Tracker {% block title %}{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <nav class="bg-blue-600 text-white p-4">
+        <div class="container mx-auto flex justify-between">
+            <a href="{% url 'home' %}" class="font-bold text-xl">Pocket Tracker</a>
+            {% if user.is_authenticated %}
+                <div>
+                    {{ user.username }} |
+                    <a href="{% url 'logout' %}" class="underline">Déconnexion</a>
+                </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container mx-auto py-8 px-4">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
