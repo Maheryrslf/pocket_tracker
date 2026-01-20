@@ -18,8 +18,8 @@ venv/
 env/
 ENV/
 web_ml_env/
-*.env               # ← protège tes variables secrètes
-!.env.example       # si tu veux garder un modèle
+*.env               
+!.env.example       
 
 # Django / Médias et statics collectés
 *.log
@@ -81,3 +81,4 @@ tailwind.config.js
 # Fichiers perso / temporaires
 notes.txt
 todo.md
+commandehtml

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil - Pocket Tracker{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="bg-white rounded-xl shadow-lg p-8 max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">
+            Bienvenue, {{ username }} !
+        </h1>
+
+        <p class="text-lg text-gray-600 mb-8">
+            Ceci est ta page d'accueil protégée. Tu es connecté avec succès.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-blue-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold text-blue-800 mb-3">Actions rapides</h2>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-600 hover:underline">Ajouter une dépense</a></li>
+                    <li><a href="#" class="text-blue-600 hover:underline">Voir le rapport mensuel</a></li>
+                    <li><a href="{% url 'logout' %}" class="text-red-600 hover:underline">Déconnexion</a></li>
+                </ul>
+            </div>
+
+            <div class="bg-green-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold text-green-800 mb-3">Statistiques rapides</h2>
+                <p class="text-gray-700">Dépenses ce mois : <span class="font-bold">0 Ar</span></p>
+                <p class="text-gray-700 mt-2">Solde approximatif : <span class="font-bold text-green-600">+0 Ar</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

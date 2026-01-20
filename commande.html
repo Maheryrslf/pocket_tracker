@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Récapitulatif complet — Pocket Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .code-block { 
+      background: #0f172a; 
+      color: #e2e8f0; 
+      font-family: 'Consolas', 'Monaco', monospace; 
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-12 shadow-lg">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Pocket Tracker — Récapitulatif complet</h1>
+      <p class="text-xl opacity-90">Toutes les commandes et étapes du début jusqu'au déploiement fonctionnel</p>
+      <p class="mt-3 text-lg">Projet Django + Tailwind + PostgreSQL (Neon) + Render • Janvier 2026</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-6 py-12">
+
+    <!-- Étape 1 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">1. Initialisation locale</h2>
+      
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Activer l’environnement virtuel</h3>
+          <pre class="code-block p-5 rounded-xl overflow-x-auto"><code>source web_ml_env/bin/activate</code></pre>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Créer le projet et l’app</h3>
+          <pre class="code-block p-5 rounded-xl overflow-x-auto"><code>django-admin startproject pocket_tracker .
+python manage.py startapp budget</code></pre>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Installer les dépendances de base</h3>
+          <pre class="code-block p-5 rounded-xl overflow-x-auto"><code>pip install django psycopg2-binary dj-database-url python-dotenv whitenoise gunicorn
+pip freeze > requirements.txt</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 2 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">2. Configuration settings.py + .env</h2>
+      
+      <ul class="list-disc pl-6 space-y-3 text-lg">
+        <li>Ajout de <code>'budget'</code> dans <code>INSTALLED_APPS</code></li>
+        <li>Configuration multi-environnement (SQLite local / PostgreSQL prod)</li>
+        <li><code>STATIC_ROOT</code>, <code>STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'</code></li>
+        <li><code>ALLOWED_HOSTS = ['*']</code> temporairement pour tests</li>
+        <li>Fichier <code>.env</code> créé avec <code>DJANGO_ENV=development</code>, <code>SECRET_KEY=...</code></li>
+      </ul>
+    </section>
+
+    <!-- Étape 3 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">3. Modèles + Migrations</h2>
+      
+      <pre class="code-block p-5 rounded-xl overflow-x-auto mb-4"><code># budget/models.py → Category & Expense créés</code></pre>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="font-medium">Commandes exécutées :</p>
+          <pre class="code-block p-4 rounded-xl"><code>python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser   # localement</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 4 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">4. Authentification + URLs + Templates</h2>
+      
+      <ul class="list-disc pl-6 space-y-3 text-lg">
+        <li>Vues Login/Logout intégrées de Django</li>
+        <li><code>@login_required</code> sur la vue home</li>
+        <li>Template <code>base.html</code> + <code>registration/login.html</code> avec Tailwind CDN</li>
+        <li>Navbar avec nom utilisateur + déconnexion</li>
+      </ul>
+    </section>
+
+    <!-- Étape 5 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">5. Fichiers de déploiement Render</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl shadow">
+          <h3 class="font-bold mb-2">Procfile</h3>
+          <pre class="text-sm"><code>web: gunicorn pocket_tracker.wsgi:application --workers 2</code></pre>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow">
+          <h3 class="font-bold mb-2">build.sh</h3>
+          <pre class="text-sm overflow-x-auto"><code>#!/usr/bin/env bash
+pip install -r requirements.txt
+python manage.py collectstatic --noinput
+python manage.py migrate</code></pre>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow">
+          <h3 class="font-bold mb-2">requirements.txt</h3>
+          <p class="text-sm">django, gunicorn, whitenoise, psycopg2-binary, dj-database-url, python-dotenv</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 6 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">6. Création base Neon + Déploiement Render</h2>
+      
+      <ol class="list-decimal pl-6 space-y-4 text-lg">
+        <li>Création projet gratuit sur <strong>neon.tech</strong> → copie de <code>DATABASE_URL</code></li>
+        <li>Nouveau Web Service sur <strong>render.com</strong> → repo GitHub lié</li>
+        <li>Configuration :
+          <ul class="list-disc pl-6 mt-2">
+            <li>Runtime : Python</li>
+            <li>Build Command : <code>./build.sh</code></li>
+            <li>Start Command : <code>gunicorn pocket_tracker.wsgi:application</code></li>
+            <li>Variables : <code>DATABASE_URL</code>, <code>DJANGO_ENV=production</code>, <code>DEBUG=False</code>, <code>SECRET_KEY=...</code></li>
+          </ul>
+        </li>
+        <li>Premier déploiement → URL obtenue : <strong>https://pocket-tracker-av3e.onrender.com</strong></li>
+      </ol>
+    </section>
+
+    <!-- Étape 7 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">7. Superuser en gratuit (sans Shell)</h2>
+      
+      <p class="text-lg mb-4">Méthode utilisée (variables temporaires + --noinput) :</p>
+      <pre class="code-block p-5 rounded-xl overflow-x-auto"><code>DJANGO_SUPERUSER_USERNAME=andy
+DJANGO_SUPERUSER_EMAIL=andy@example.com
+DJANGO_SUPERUSER_PASSWORD=MonMotDePasse123!
+CREATE_SUPERUSER=true</code></pre>
+      
+      <p class="mt-4 font-medium">Build Command temporaire :</p>
+      <pre class="code-block p-4 rounded-xl text-sm"><code>... && python manage.py migrate && if [ "$CREATE_SUPERUSER" = "true" ]; then python manage.py createsuperuser --noinput || true; fi</code></pre>
+    </section>
+
+    <!-- Étape 8 -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b border-indigo-200 pb-3">8. Données de test</h2>
+      
+      <p class="text-lg mb-4">Script exécuté localement :</p>
+      <pre class="code-block p-5 rounded-xl overflow-x-auto"><code>python populate_test_data.py</code></pre>
+      
+      <p class="mt-4">Mot de passe par défaut (si créé par le script) : <strong>pocket123!</strong></p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 text-gray-600 border-t">
+      <p>Projet terminé et fonctionnel — Janvier 2026</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
